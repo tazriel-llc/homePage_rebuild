@@ -71,7 +71,7 @@ export default function GlobalFootprint() {
     <section
       id="footprint"
       data-field="ink"
-      className="relative overflow-hidden border-t border-line bg-ink px-gutter py-section text-paper"
+      className="relative overflow-hidden border-t border-line bg-ink px-gutter pt-section pb-16 sm:pb-24 text-paper"
     >
       <div className="mx-auto max-w-frame">
         {/* Header with InterGest-style metadata */}

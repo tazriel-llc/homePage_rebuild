@@ -32,27 +32,47 @@ export default function BuildFutureCta() {
       const img = imgRef.current;
       if (!img) return;
 
-      // Master Timeline: Pinned Zoom-Out as you scroll through the section
-      // The sentence stays completely static; only the background image changes.
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: "top top",
-          end: "+=150%",
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
+      const mm = gsap.matchMedia(root);
+
+      mm.add("(min-width: 768px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "+=150%",
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        tl.fromTo(
+          img,
+          { scale: 2.85, transformOrigin: "50% 48%" },
+          { scale: 1.0, ease: "power1.inOut" },
+          0,
+        );
       });
 
-      // Zoom out from deep close-up on the globe (scale: 2.85) to revealing the
-      // entire width of the architectural glass atrium (scale: 1.0)
-      tl.fromTo(
-        img,
-        { scale: 2.85, transformOrigin: "50% 48%" },
-        { scale: 1.0, ease: "power1.inOut" },
-        0,
-      );
+      mm.add("(max-width: 767px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "+=90%",
+            pin: true,
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        tl.fromTo(
+          img,
+          { scale: 1.65, transformOrigin: "50% 48%" },
+          { scale: 1.0, ease: "power1.inOut" },
+          0,
+        );
+      });
     },
     { scope: root, dependencies: [reduced] },
   );
@@ -61,7 +81,7 @@ export default function BuildFutureCta() {
     <section
       ref={root}
       data-theme="dark"
-      className="cta_wrap u-zindex-1 relative h-screen w-full overflow-hidden bg-ink text-paper"
+      className="cta_wrap u-zindex-1 relative h-svh w-full overflow-hidden bg-ink text-paper"
     >
       {/* ── Architectural Glass Atrium Globe Plate (Zooms Out on Scroll) ── */}
       <div className="cta_visual_wrap pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
@@ -69,7 +89,7 @@ export default function BuildFutureCta() {
           ref={imgRef}
           src="/media/globe-atrium.jpg"
           alt="Tazriel Global Command Atrium"
-          className="w-full h-auto min-h-[55vh] sm:min-h-0 max-w-none will-change-transform brightness-[0.78] contrast-[1.05]"
+          className="size-full object-cover object-center will-change-transform brightness-[0.78] contrast-[1.05]"
         />
         {/* Subtle, clean luxury dark veil so the photo is clearly visible while text stays crisp */}
         <div

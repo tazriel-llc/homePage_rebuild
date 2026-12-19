@@ -563,6 +563,7 @@ export default function ArcServices() {
           blinds,
           {
             scaleY: 2.8,
+            boxShadow: "none",
             duration: 0.03,
             ease: "power2.inOut",
           },
@@ -582,16 +583,16 @@ export default function ArcServices() {
       });
 
       // ─────────────────────────────────────────────────────────────────────────────
-      // MOBILE (< 768px): Letters cascade from top, Cards enter from top and scroll down
+      // MOBILE (< 768px): TAZRIEL in upper third, Cards centered smoothly below
       // ─────────────────────────────────────────────────────────────────────────────
       mm.add("(max-width: 767px)", () => {
         const masterTl = gsap.timeline({
           scrollTrigger: {
             trigger: container,
             start: "top top",
-            end: "+=4500",
+            end: "+=2600",
             pin: true,
-            scrub: 1.5,
+            scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -610,44 +611,50 @@ export default function ArcServices() {
               scale: 1,
               opacity: 1,
               filter: "blur(0px)",
-              duration: 0.20,
+              duration: 0.18,
               ease: "power3.out",
             },
             0.01 + i * 0.008,
           );
         });
 
-        // Mobile cards cascade from top to bottom through the lower viewport
+        // Mobile cards appear centered below TAZRIEL, one by one
         const allCards = [...leftCardEls, ...rightCardEls];
         allCards.forEach((card, idx) => {
-          gsap.set(card, { x: 0, y: "-60vh", yPercent: -50, opacity: 0 });
-          const start = 0.22 + idx * 0.11;
-          const mid = start + 0.08;
-          const end = mid + 0.08;
+          gsap.set(card, { x: 0, y: "40vh", yPercent: -50, opacity: 0, scale: 0.94 });
+          const start = 0.20 + idx * 0.115;
+          const mid = start + 0.055;
+          const end = mid + 0.06;
 
           masterTl.fromTo(
             card,
-            { y: "-55vh", opacity: 0 },
-            { y: "18vh", opacity: 1, duration: mid - start, ease: "power2.out" },
+            { y: "36vh", opacity: 0, scale: 0.94 },
+            { y: "0vh", opacity: 1, scale: 1, duration: mid - start, ease: "power2.out" },
             start,
           );
           masterTl.to(
             card,
-            { y: "75vh", opacity: 0, duration: end - mid, ease: "power2.in" },
+            { y: "-18vh", opacity: 0, scale: 0.94, duration: end - mid, ease: "power2.in" },
             mid,
           );
         });
 
-        masterTl.set(blindsContainer, { pointerEvents: "auto" }, 0.93);
+        masterTl.set(blindsContainer, { pointerEvents: "auto" }, 0.91);
         blinds.forEach((blind, idx) => {
+          const fromLeft = idx % 2 === 0;
+          gsap.set(blind, { transformOrigin: fromLeft ? "left center" : "right center" });
           masterTl.to(
             blind,
             { scaleX: 1, duration: 0.04, ease: "power3.inOut" },
-            0.93 + idx * 0.015,
+            0.91 + idx * 0.015,
           );
         });
-        masterTl.to(blinds, { scaleY: 2.8, duration: 0.03, ease: "power2.inOut" }, 0.97);
-        masterTl.to(outroText, { opacity: 1, y: 0, duration: 0.03, ease: "power2.out" }, 0.98);
+        masterTl.to(
+          blinds,
+          { scaleY: 2.8, boxShadow: "none", duration: 0.03, ease: "power2.inOut" },
+          0.96,
+        );
+        masterTl.to(outroText, { opacity: 1, y: 0, duration: 0.03, ease: "power2.out" }, 0.97);
       });
     },
     { scope: root, dependencies: [reduced] },
@@ -660,13 +667,88 @@ export default function ArcServices() {
       data-theme="dark"
       style={{
         position: "relative",
-        height: "100vh",
+        height: "100svh",
         width: "100%",
         overflow: "hidden",
         backgroundColor: "#020035",
         userSelect: "none",
       }}
     >
+      <style>{`
+        .arc-wordmark-stage {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          pointer-events: none;
+          z-index: 10;
+          overflow: hidden;
+        }
+        .arc-wordmark {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(16px, 2.5vw, 34px);
+          will-change: transform;
+          z-index: 10;
+        }
+        .arc-hero-letter {
+          display: inline-block;
+          font-family: 'Instrument Serif', Georgia, serif;
+          font-weight: 400;
+          font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+          letter-spacing: 0.08em;
+          color: #ffffff;
+          text-shadow: 0 4px 24px rgba(0,0,0,0.9), 0 0 30px rgba(255, 255, 255, 0.25);
+          user-select: none;
+          will-change: transform, opacity, filter;
+        }
+        .arc-left-track {
+          position: absolute;
+          right: calc(50% + clamp(130px, 15vw + 20px, 240px));
+          top: 50%;
+          width: min(340px, calc(100vw - 36px));
+          height: 100%;
+          pointer-events: none;
+        }
+        .arc-right-track {
+          position: absolute;
+          left: calc(50% + clamp(130px, 15vw + 20px, 240px));
+          top: 50%;
+          width: min(340px, calc(100vw - 36px));
+          height: 100%;
+          pointer-events: none;
+        }
+        .arc-footer-right {
+          color: #ed4c00;
+        }
+        @media (max-width: 767px) {
+          .arc-wordmark-stage {
+            align-items: flex-start;
+            padding-top: 19svh;
+          }
+          .arc-wordmark {
+            gap: 10px;
+          }
+          .arc-hero-letter {
+            font-size: clamp(2.1rem, 8.5vw, 3rem);
+          }
+          .arc-left-track,
+          .arc-right-track {
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            top: 57%;
+            width: calc(100vw - 32px);
+            max-width: 345px;
+          }
+          .arc-footer-right {
+            display: none;
+          }
+        }
+      `}</style>
       {/* ── SEAMLESS TOP & BOTTOM GRADIENT FEATHERS (Seamless Hero Blend) ── */}
       <div
         aria-hidden
@@ -729,18 +811,7 @@ export default function ArcServices() {
       </div>
 
       {/* ── CENTER ANCHORED STAGE: TAZRIEL WORDMARK (Layer z-index: 10) ── */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          pointerEvents: "none",
-          zIndex: 10,
-          overflow: "hidden",
-        }}
-      >
+      <div className="arc-wordmark-stage">
         {/* Ambient Depth Letters floating in background (Serif Roman particles) */}
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
           {depthLetters.map((dl, idx) => (
@@ -765,31 +836,13 @@ export default function ArcServices() {
         {/* ── TAZRIEL WORDMARK (Centered, Regal Luxury Spacing) ── */}
         <div
           data-assembled-wordmark
-          style={{
-            position: "relative",
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "clamp(16px, 2.5vw, 34px)",
-            willChange: "transform",
-            zIndex: 10,
-          }}
+          className="arc-wordmark"
         >
           {heroCascadeTop.map((hl, idx) => (
             <span
               key={idx}
               data-hero-letter
-              style={{
-                display: "inline-block",
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontWeight: 400,
-                fontSize: "clamp(2.6rem, 5.2vw, 4.6rem)",
-                letterSpacing: "0.08em",
-                color: "#ffffff",
-                textShadow: "0 4px 24px rgba(0,0,0,0.9), 0 0 30px rgba(255, 255, 255, 0.25)",
-                userSelect: "none",
-                willChange: "transform, opacity, filter",
-              }}
+              className="arc-hero-letter"
             >
               {hl.char}
             </span>
@@ -807,17 +860,8 @@ export default function ArcServices() {
           zIndex: 30,
         }}
       >
-        {/* LEFT FLANK TRACK (Right edge covers ONLY 'T', cascading Top to Bottom along Arc) */}
-        <div
-          style={{
-            position: "absolute",
-            right: "calc(50% + clamp(130px, 15vw + 20px, 240px))",
-            top: "50%",
-            width: "min(340px, calc(100vw - 36px))",
-            height: "100%",
-            pointerEvents: "none",
-          }}
-        >
+        {/* LEFT FLANK TRACK (Right edge covers ONLY 'T', cascading Bottom to Top along Arc) */}
+        <div className="arc-left-track">
           {leftServices.map((svc) => (
             <div
               key={svc.id}
@@ -912,16 +956,7 @@ export default function ArcServices() {
         </div>
 
         {/* RIGHT FLANK TRACK (Left edge covers ONLY 'L', cascading Top to Bottom along Arc) */}
-        <div
-          style={{
-            position: "absolute",
-            left: "calc(50% + clamp(130px, 15vw + 20px, 240px))",
-            top: "50%",
-            width: "min(340px, calc(100vw - 36px))",
-            height: "100%",
-            pointerEvents: "none",
-          }}
-        >
+        <div className="arc-right-track">
           {rightServices.map((svc) => (
             <div
               key={svc.id}
@@ -1040,7 +1075,7 @@ export default function ArcServices() {
           <span style={{ color: "#ed4c00" }}>✦</span>
           <span>DIFFERENT DISCIPLINES. ONE STANDARD OF CRAFT.</span>
         </span>
-        <span style={{ color: "#ed4c00" }}>
+        <span className="arc-footer-right">
           SYNCHRONOUS COUNTER-ORBITAL BENCH
         </span>
       </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useIsDesktop } from "@/hooks/use-media-query";
 
@@ -132,6 +132,11 @@ export default function SolutionsHolder() {
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const cinematic = isDesktop && !reduced;
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [cinematic]);
 
   useGSAP(
     () => {
