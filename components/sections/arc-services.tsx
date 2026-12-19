@@ -737,7 +737,7 @@ export default function ArcServices() {
           position: absolute;
           right: calc(50% + clamp(130px, 15vw + 20px, 240px));
           top: 50%;
-          width: min(340px, calc(100vw - 36px));
+          width: min(430px, 34vw);
           height: 100%;
           pointer-events: none;
         }
@@ -745,7 +745,7 @@ export default function ArcServices() {
           position: absolute;
           left: calc(50% + clamp(130px, 15vw + 20px, 240px));
           top: 50%;
-          width: min(340px, calc(100vw - 36px));
+          width: min(430px, 34vw);
           height: 100%;
           pointer-events: none;
         }
@@ -912,12 +912,12 @@ export default function ArcServices() {
                   WebkitBackdropFilter: "blur(24px) saturate(160%)",
                   border: "1px solid rgba(255, 255, 255, 0.15)",
                   borderRadius: "22px",
-                  padding: "24px 26px",
-                  boxShadow: "0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
+                  padding: "22px 28px",
+                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  minHeight: "180px",
+                  minHeight: "155px",
                 }}
               >
                 {/* Card Top: Index Tag & Geometric Icon */}
@@ -1007,12 +1007,12 @@ export default function ArcServices() {
                   WebkitBackdropFilter: "blur(24px) saturate(160%)",
                   border: "1px solid rgba(255, 255, 255, 0.15)",
                   borderRadius: "22px",
-                  padding: "24px 26px",
-                  boxShadow: "0 25px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
+                  padding: "22px 28px",
+                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
-                  minHeight: "180px",
+                  minHeight: "155px",
                 }}
               >
                 {/* Card Top: Index Tag & Geometric Icon */}
