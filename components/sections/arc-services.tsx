@@ -584,8 +584,23 @@ export default function ArcServices() {
 
       // ─────────────────────────────────────────────────────────────────────────────
       // MOBILE (< 768px): TAZRIEL in upper third, Cards centered smoothly below
+      // Never start off-screen blank: letters and first card appear immediately
       // ─────────────────────────────────────────────────────────────────────────────
       mm.add("(max-width: 767px)", () => {
+        // Override initial letter positions on mobile so they start visible inside viewport
+        heroCascadeTop.forEach((data, i) => {
+          const el = heroLetterEls[i];
+          if (!el) return;
+          gsap.set(el, {
+            x: data.initX * 0.5,
+            y: -45 - (i % 3) * 18,
+            rotationZ: data.rot * 0.5,
+            scale: 0.92,
+            opacity: 0.9,
+            filter: "blur(1px)",
+          });
+        });
+
         const masterTl = gsap.timeline({
           scrollTrigger: {
             trigger: container,
@@ -598,7 +613,7 @@ export default function ArcServices() {
           },
         });
 
-        // Letters cascade from top
+        // Letters settle cleanly from upper stagger into TAZRIEL
         heroCascadeTop.forEach((_, i) => {
           const el = heroLetterEls[i];
           if (!el) return;
@@ -611,32 +626,45 @@ export default function ArcServices() {
               scale: 1,
               opacity: 1,
               filter: "blur(0px)",
-              duration: 0.18,
+              duration: 0.12,
               ease: "power3.out",
             },
-            0.01 + i * 0.008,
+            0.01 + i * 0.005,
           );
         });
 
-        // Mobile cards appear centered below TAZRIEL, one by one
+        // Mobile cards appear centered below TAZRIEL, one by one (first card visible early, no blank gap)
         const allCards = [...leftCardEls, ...rightCardEls];
         allCards.forEach((card, idx) => {
-          gsap.set(card, { x: 0, y: "40vh", yPercent: -50, opacity: 0, scale: 0.94 });
-          const start = 0.20 + idx * 0.115;
-          const mid = start + 0.055;
-          const end = mid + 0.06;
+          gsap.set(card, { x: 0, y: idx === 0 ? "18vh" : "36vh", yPercent: -50, opacity: idx === 0 ? 1 : 0, scale: idx === 0 ? 1 : 0.94 });
+          const start = idx === 0 ? 0.06 : 0.16 + (idx - 1) * 0.13;
+          const mid = start + 0.06;
+          const end = mid + 0.07;
 
-          masterTl.fromTo(
-            card,
-            { y: "36vh", opacity: 0, scale: 0.94 },
-            { y: "0vh", opacity: 1, scale: 1, duration: mid - start, ease: "power2.out" },
-            start,
-          );
-          masterTl.to(
-            card,
-            { y: "-18vh", opacity: 0, scale: 0.94, duration: end - mid, ease: "power2.in" },
-            mid,
-          );
+          if (idx === 0) {
+            masterTl.to(
+              card,
+              { y: "0vh", opacity: 1, scale: 1, duration: 0.10, ease: "power2.out" },
+              0.04,
+            );
+            masterTl.to(
+              card,
+              { y: "-18vh", opacity: 0, scale: 0.94, duration: 0.07, ease: "power2.in" },
+              0.16,
+            );
+          } else {
+            masterTl.fromTo(
+              card,
+              { y: "36vh", opacity: 0, scale: 0.94 },
+              { y: "0vh", opacity: 1, scale: 1, duration: mid - start, ease: "power2.out" },
+              start,
+            );
+            masterTl.to(
+              card,
+              { y: "-18vh", opacity: 0, scale: 0.94, duration: end - mid, ease: "power2.in" },
+              mid,
+            );
+          }
         });
 
         masterTl.set(blindsContainer, { pointerEvents: "auto" }, 0.91);
