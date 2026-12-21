@@ -146,7 +146,7 @@ export const platforms = [
 
 export const nav = [
   { label: "About", href: "/about" },
-  { label: "FAQs", href: "/faqs" },
+  { label: "Made in Addis", href: "/why-addis-ababa" },
 ] as const;
 
 export const social = [

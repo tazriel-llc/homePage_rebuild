@@ -145,23 +145,6 @@ export default function GlobalFootprint() {
                   </p>
                 </div>
               </div>
-
-              {/* Bottom Row: Disciplines Badges */}
-              <div className="mt-10 border-t border-line/60 pt-6">
-                <p className="text-micro font-medium uppercase tracking-wider text-muted">
-                  Core Mandate
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {loc.disciplines.map((d) => (
-                    <li
-                      key={d}
-                      className="border border-line/80 px-2.5 py-1 text-xs text-paper/85 transition-colors duration-300 group-hover:border-accent/40"
-                    >
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           ))}
         </RevealBlock>
