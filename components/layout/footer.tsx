@@ -5,8 +5,8 @@ import { company, legal, liveServices, nav, social } from "@/content/site";
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ink text-paper">
-      <div className="mx-auto max-w-frame px-gutter pb-40 pt-24 sm:pb-56">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-frame px-gutter py-12 sm:py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <FooterColumn title="Services">
             {liveServices.map((s) => (
               <FooterLink key={s.slug} href={`/${s.slug}`}>
@@ -41,7 +41,7 @@ export default function Footer() {
           </FooterColumn>
         </div>
 
-        <div className="mt-20 flex flex-col justify-between gap-4 border-t border-line pt-8 text-sm text-muted sm:flex-row">
+        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row">
           <p>
             {company.locality}, {company.region} — operations across two
             continents.
@@ -51,14 +51,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-
-      {/* Oversized wordmark bleeding off the bottom edge. §6 */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-[0.28em] left-0 w-full select-none px-gutter font-display text-[22vw] leading-none text-paper/[0.06]"
-      >
-        Tazriel
-      </span>
     </footer>
   );
 }
